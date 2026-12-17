@@ -113,7 +113,8 @@ export const STIFIN_DATA: {
         'O': { desc: 'Cenderung terdorong/merespon awal secara spontan layaknya orang berkarakter Feeling (Suka menolong, empati).', type: 'Feeling' },
         'A': { desc: 'Cenderung terdorong/merespon awal secara spontan layaknya orang berkarakter Thinking (Logis, teratur).', type: 'Thinking' },
         'B': { desc: 'Cenderung terdorong/merespon awal secara spontan layaknya orang berkarakter Intuiting (Kreatif, konseptual).', type: 'Intuiting' },
-        'AB': { desc: 'Cenderung terdorong/merespon awal secara spontan layaknya orang berkarakter Sensing (Praktis, realistis).', type: 'Sensing' }
+        'AB': { desc: 'Cenderung terdorong/merespon awal secara spontan layaknya orang berkarakter Sensing (Praktis, realistis).', type: 'Sensing' },
+        'Belum Diketahui': { desc: 'Golongan darah belum diketahui atau belum diuji.', type: 'Unknown' }
     },
     kecerdasan5W: {
         'Sensing': {
@@ -156,7 +157,7 @@ export const STIFIN_DATA: {
             essence: 'Anda dilahirkan dengan kecerdasan Sensing Introvert (Si) yang bersumber dari belahan sistem limbik kiri pada lapisan putih (dalam). Secara genetis, Anda adalah seorang \'Player\' atau eksekutor tangguh yang memproses informasi secara konkrit melalui panca indera.',
             drive: 'Chemistry alamiah Anda adalah mengejar Harta dan kepastian materi. Kapan pun ada peluang nyata di depan mata, dorongan dari dalam diri Anda akan langsung merespons dengan determinasi.',
             path: 'Kunci sukses Anda adalah dengan terus mengasah \'muscle memory\' melalui pengalaman dan repetisi. Belajarlah dengan cara merekam dan mempraktekkan langsung.',
-            driveDetails: { drive: 'Introvert (i)', stimuli: 'Saraf Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
+            driveDetails: { drive: 'Introvert (i)', stimuli: 'Rangsangan Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
             finansial: { tabiat: 'Hemat (Memeras Keringat)', kemistri: 'Mengejar Harta (No Pain No Gain)', brand: 'Volume / Skala (Contoh: Tung Desem Waringin)' },
             peran: { utama: 'Player / Pemain', kelebihan: 'Efisien (Terlatih Rincian)', klu: 'Mencari Panggung (Menambah Jam Terbang)' },
             belajarDeep: { cara: 'Merekam vocabulary, peraga, mengulang sambil bergerak/menulis', pemicu: 'Perlu teman / penantang belajar' },
@@ -185,11 +186,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Bergerak, Main', tipologiFisik: 'Atletis', organPenyakit: 'Lambung & Limfa' },
             traitsList: [
-                { label: 'Persistent', subtitle: 'gigih menjalani', desc: 'Stabil bekerja, Tahan banting, pantang menyerah' },
-                { label: 'Detailed', subtitle: 'terperinci', desc: 'Berurutan, memperinci, cermat' },
-                { label: 'Discipline', subtitle: 'disiplin', desc: 'Tepat waktu, taat peraturan, tertib' },
-                { label: 'Encyclopedic', subtitle: 'seperti kamus', desc: 'Merekam semua, mengingat kuat, menyimpan yang lengkap' },
-                { label: 'Workaholic', subtitle: 'kerja keras', desc: 'Mendapatkan hasil maksimal, menambah jam kerja (lembur), menambah kesibukan' }
+                { label: 'Persistent', subtitle: 'ulet, gigih, ngotot, penuh ambisi, pantang menyerah', desc: 'Ulet, gigih, ngotot, penuh ambisi, pantang menyerah.' },
+                { label: 'Detailed-oriented', subtitle: 'detail, rinci, mengurut', desc: 'Detail, rinci, mengurut.' },
+                { label: 'Disciplined', subtitle: 'disiplin, penurut, taat aturan', desc: 'Disiplin, penurut, taat pada aturan atau prosedur.' },
+                { label: 'Encyclopedic', subtitle: 'mengacu referensi buku panduan', desc: 'Mengacu pada referensi \'buku panduan\'.' },
+                { label: 'Workaholic', subtitle: 'suka kerja keras tanpa lelah', desc: 'Suka kerja keras tanpa lelah jika belum menghasilkan.' }
             ]
         },
         'Se': {
@@ -229,11 +230,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Bergerak, Main', tipologiFisik: 'Atletis', organPenyakit: 'Lambung & Limfa' },
             traitsList: [
-                { label: 'Momentum', subtitle: 'tanggap peluang', desc: 'Sangat sigap menangkap momen & peluang seketika di depan mata' },
-                { label: 'Pragmatic', subtitle: 'pragmatis', desc: 'Berorientasi pada hasil nyata yang efisien dan langsung berdampak' },
-                { label: 'Sociable', subtitle: 'mudah bergaul', desc: 'Luwes berinteraksi, menyenangkan orang lain, dan berjiwa sosial tinggi' },
-                { label: 'Action-Oriented', subtitle: 'eksekusi cepat', desc: 'Lebih mengutamakan tindakan fisik daripada berteori lama' },
-                { label: 'Adaptable', subtitle: 'fleksibel lapangan', desc: 'Mudah menyesuaikan diri dengan situasi lapangan yang dinamis' }
+                { label: 'Repetitious', subtitle: 'berulang, suka mengulang-ulang', desc: 'Berulang, suka mengulang-ulang.' },
+                { label: 'Playful', subtitle: 'bersemangat & gembira, asyik', desc: 'Bersemangat & gembira, asyik, suka bermain-main.' },
+                { label: 'Generous', subtitle: 'murah hati, dermawan', desc: 'Murah hati, dermawan, mudah mentraktir orang.' },
+                { label: 'Show-offs', subtitle: 'pamer, senang memperlihatkan sesuatu', desc: 'Pamer, senang memperlihatkan sesuatu.' },
+                { label: 'Endurance', subtitle: 'suka bekerja sesuai aturan berlaku', desc: 'Suka bekerja sesuai aturan berlaku.' }
             ]
         },
         'Ti': {
@@ -244,7 +245,7 @@ export const STIFIN_DATA: {
             essence: 'Anda dilahirkan dengan kecerdasan Thinking Introvert (Ti) di belahan otak rasional. Anda adalah seorang \'Expert\' yang memiliki ketajaman analitis mendalam, mandiri, dan berorientasi pada data.',
             drive: 'Chemistry alamiah Anda adalah mengejar Tahta atau pengakuan atas kepakaran Anda. Anda didorong oleh keinginan untuk mengetahui cara kerja segala sesuatu hingga ke akarnya.',
             path: 'Kunci sukses Anda adalah dengan menancapkan tiang spesialisasi. Jadilah yang terbaik di satu bidang spesifik. Belajarlah dengan memahami kausalitas.',
-            driveDetails: { drive: 'Introvert (i)', stimuli: 'Saraf Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
+            driveDetails: { drive: 'Introvert (i)', stimuli: 'Rangsangan Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
             finansial: { tabiat: 'Mikir Manfaat Pengeluaran', kemistri: 'Mencari Tahta (Membuktikan Kepakaran)', brand: 'Expertise / Keahlian (Contoh: Ciputra)' },
             peran: { utama: 'Expert / Pakar', kelebihan: 'Efektif (Terbiasa Menghitung)', klu: 'Mencari Tapak (Spesialisasi Tajam)' },
             belajarDeep: { cara: 'Mencari sebab-akibat (kausalitas), skema pelajaran, logika mendalam', pemicu: 'Perlu rekognisi / pengakuan derajat' },
@@ -273,11 +274,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Kembali ke alam, Wisata', tipologiFisik: 'Piknis', organPenyakit: 'Ginjal' },
             traitsList: [
-                { label: 'Specialist', subtitle: 'ahli dalam bidangnya', desc: 'Mendalami satu bidang, Menekuni kompetensi khusus, Kejelian mikroskopis (melihat hal2 yang sangat detail sekali)' },
-                { label: 'Independent', subtitle: 'mandiri, tidak tergantung', desc: 'Kerja Mandiri, Swadaya (self support/energi datang dari diri sendiri), Bertumpu pada kemampuan sendiri' },
-                { label: 'Focus', subtitle: 'konsentrasi pada 1 perkara', desc: 'Penuh konsentrasi, Berpikir mendalam, tidak terganggu/terdistraksi/Tenang' },
-                { label: 'Prudent', subtitle: 'penuh kehati-hatian', desc: 'Mempertimbangkan dengan hati-hati, Mengantisipasi penyimpangan, Meminimalkan resiko' },
-                { label: 'Mechanistic', subtitle: 'seperti mesin (tanpa hati)', desc: 'Terstruktur dan sistematis, Sesuai SOP (aturan baku), Bekerja stabil seperti mesin' }
+                { label: 'Expert', subtitle: 'ahli bidang tertentu, pandai menguasai', desc: 'Ahli bidang tertentu, pandai menguasai.' },
+                { label: 'Independent', subtitle: 'mandiri, mampu bekerja sendiri', desc: 'Mandiri, tidak bergantung pada orang lain, mampu bekerja sendiri.' },
+                { label: 'Focus', subtitle: 'fokus, konsentrasi pada hal tertentu', desc: 'Fokus, kecenderungan konsentrasi pada hal tertentu.' },
+                { label: 'Prudent', subtitle: 'hati-hati dalam mengambil tindakan', desc: 'Hati-hati dalam mengambil tindakan.' },
+                { label: 'Mechanistic', subtitle: 'sistematis, sesuai sistem', desc: 'Sistematis, apa-apa harus sesuai dengan sistem.' }
             ]
         },
         'Te': {
@@ -317,11 +318,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Kembali ke alam, Wisata', tipologiFisik: 'Piknis', organPenyakit: 'Ginjal' },
             traitsList: [
-                { label: 'Thoughtful', subtitle: 'kuat mikir', desc: 'Berpikir sistematis (masuk prioritas), Analisis tajam berdasar data, Berpikir terencana' },
-                { label: 'Competitive', subtitle: 'senang kompetisi', desc: 'Selalu ingin menang, Berusaha memperbaiki diri, Mencari ajang/event kompetisi' },
-                { label: 'Forceful', subtitle: 'komando kuat', desc: 'Tactical (berpikir taktis), Rentang kendali kuat (mampu memanaje banyak orang/kegiatan/span of control kuat), Tegas memerintah' },
-                { label: 'Responsible', subtitle: 'tanggung jawab', desc: 'Dapat diandalkan, Siap menanggung resiko, Kerja tuntas' },
-                { label: 'Justice', subtitle: 'ingin adil', desc: 'Adil memutuskan, Objektif, Mempertimbangkan dengan tepat' }
+                { label: 'Thoughtful', subtitle: 'penuh pertimbangan', desc: 'Penuh pertimbangan.' },
+                { label: 'Competitive', subtitle: 'suka bersaing, ingin mengalahkan', desc: 'Suka bersaing, ingin mengalahkan.' },
+                { label: 'Forceful', subtitle: 'tegas bersikap', desc: 'Tegas bersikap.' },
+                { label: 'Responsible', subtitle: 'tanggung jawab, kerja tuntas', desc: 'Tanggung jawab, dapat diandalkan, kerja tuntas.' },
+                { label: 'Justice', subtitle: 'menilai dan menghitung adil', desc: 'Menilai dan menghitung segalanya secara adil.' }
             ]
         },
         'Ii': {
@@ -332,7 +333,7 @@ export const STIFIN_DATA: {
             essence: 'Anda dilahirkan dengan kecerdasan Intuiting Introvert (Ii). Anda adalah \'Kreator\' murni yang mengandalkan intuisi dan imajinasi spasial. Anda memandang jauh ke depan.',
             drive: 'Chemistry alamiah Anda adalah mencipta "Kata" atau konsep/ide. Anda termotivasi oleh hasrat untuk merealisasikan visi batin Anda menjadi mahakarya.',
             path: 'Kunci sukses Anda adalah mencari inkubator untuk memelihara ide Anda hingga matang. Belajarlah dengan menangkap konsep makro.',
-            driveDetails: { drive: 'Introvert (i)', stimuli: 'Saraf Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
+            driveDetails: { drive: 'Introvert (i)', stimuli: 'Rangsangan Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
             finansial: { tabiat: 'Mencari Kepuasan Ide (Seni untuk Seni)', kemistri: 'Menerbangkan Kata (Kepuasan Ide Murni)', brand: 'Quality / Kualitas Kerja (Contoh: Sri Mulyani)' },
             peran: { utama: 'Inisiator / Kreator Murni', kelebihan: 'Invention (Ciptaan Murni / Ide Unik)', klu: 'Mencari Program / Inkubasi (Inkubasi Ciptaan)' },
             belajarDeep: { cara: 'Menangkap konsep makro, visualisasi spasial, metafora', pemicu: 'Ditantang (merasa bisa berbuat lebih)' },
@@ -361,11 +362,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Tidur, Nonton', tipologiFisik: 'Astenis', organPenyakit: 'Liver' },
             traitsList: [
-                { label: 'Learner', subtitle: 'pembelajar', desc: 'Suka belajar, Mengejar ilmu, Curious (ingin serba tahu)' },
-                { label: 'Assertive', subtitle: 'berani menagih hak', desc: 'Menyampaikan haknya, Berani tidak populer, Berani berpendapat' },
-                { label: 'Perfectionist', subtitle: 'ingin sempurna', desc: 'Menuntut sempurna (berharap orang lain sempurna), selalu menjadi terbaik, Mengutamakan kualitas' },
-                { label: 'Invention', subtitle: 'menciptakan ide murni', desc: 'Kreatifitas murni, Eksploratif, Berani bereksperimen' },
-                { label: 'Optimistic', subtitle: 'yakin berhasil', desc: 'Prasangka baik terhadap diri, Yakin selalu berhasil, Percaya diri tinggi' }
+                { label: 'Learner', subtitle: 'suka belajar dan tertantang hal baru', desc: 'Suka belajar, dan tertantang dengan hal baru.' },
+                { label: 'Assertive', subtitle: 'berani bersikap atau menuntut hak kualitas', desc: 'Berani bersikap atau menuntut hak kualitas.' },
+                { label: 'Perfectionist', subtitle: 'ingin/menyukai kesempurnaan', desc: 'Ingin/menyukai kesempurnaan.' },
+                { label: 'Optimistic', subtitle: 'optimis, percaya diri', desc: 'Optimis, percaya diri dengan apa yang dilakukan/menurutnya akan terjadi.' },
+                { label: 'Invention', subtitle: 'menciptakan ide murni, bereksperimen', desc: 'Menciptakan ide murni, berani bereksperimen, bereksplorasi.' }
             ]
         },
         'Ie': {
@@ -405,11 +406,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Tidur, Nonton', tipologiFisik: 'Astenis', organPenyakit: 'Liver' },
             traitsList: [
-                { label: 'Inspiring', subtitle: 'menginspirasi', desc: 'Banyak ide, Pandai melihat sisi lain, Hadirkan kebaruan' },
-                { label: 'Benchmarker', subtitle: 'standar rujukan', desc: 'Menghidupkan standar, Ingin menjadi trendsetter, Quality driven (Terus memperbaiki diri)' },
-                { label: 'Expressive', subtitle: 'penuh ekspresi', desc: 'Tampil ekspresif, Menghidupkan Bahasa tubuh, Teatrikal' },
-                { label: 'Innovative', subtitle: 'menciptakan ide yang lebih baik', desc: 'Selalu memberi nilai tambah, Mensintesa, Assembling/kreatifitas rakitan' },
-                { label: 'Spatial', subtitle: 'kemampuan meruang', desc: 'Kemampuan meruang, Menginvestigasi, Intuition (kemampuan melihat masa depan)' }
+                { label: 'Inspiring', subtitle: 'banyak ide dan menginspirasi orang', desc: 'Banyak ide dan menginspirasi orang.' },
+                { label: 'Benchmarker', subtitle: 'pematok standar', desc: 'Pematok standar.' },
+                { label: 'Expressive', subtitle: 'menyampaikan makna bahasa tubuh', desc: 'Menyampaikan makna melalui bahasa tubuh.' },
+                { label: 'Innovative', subtitle: 'menciptakan ide yang lebih baik', desc: 'Menciptakan ide yang lebih baik.' },
+                { label: 'Spatial', subtitle: 'kemampuan meruang, intuisi', desc: 'Kemampuan meruang, intuisi.' }
             ]
         },
         'Fi': {
@@ -420,7 +421,7 @@ export const STIFIN_DATA: {
             essence: 'Anda dilahirkan dengan kecerdasan Feeling Introvert (Fi). Anda adalah \'Leader\' kharismatik yang memimpin dari hati dengan empati mendalam.',
             drive: 'Chemistry alamiah Anda adalah Cinta dan pengaruh. Anda termotivasi oleh harmoni dan pengakuan emosional.',
             path: 'Kunci sukses Anda adalah mencari platform untuk memperkuat pengaruh kepemimpinan Anda.',
-            driveDetails: { drive: 'Introvert (i)', stimuli: 'Saraf Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
+            driveDetails: { drive: 'Introvert (i)', stimuli: 'Rangsangan Dari Dalam', falsafah: 'Diancam (Anti-Neraka)', motivasi: 'Ditantang' },
             finansial: { tabiat: 'Nge-bossi (Menyenangkan Pengikut)', kemistri: 'Menjaring Cinta (Cinta Perempuan Tunggal)', brand: 'Leadership / Kepemimpinan (Contoh: Ir. Soekarno)' },
             peran: { utama: 'Leader / Pemimpin Kharismatik', kelebihan: 'Popularitas (Pesona & Kharisma)', klu: 'Mencari Platform (Memperkuat Pengaruh)' },
             belajarDeep: { cara: 'Mendengarkan (Auditori / Ilmu lewat telinga), ceramah', pemicu: 'Sentuh emosi & jaga mood' },
@@ -449,11 +450,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Curhat, Bercengkrama', tipologiFisik: 'Displastis', organPenyakit: 'Paru-paru' },
             traitsList: [
-                { label: 'Idealistic', subtitle: 'idealis', desc: 'Hidup dengan filosofi, Visioner, Berpikir besar' },
-                { label: 'Leader', subtitle: 'memimpin', desc: 'Memimpin dengan hati, Mempunyai charisma, Keteladanan' },
-                { label: 'Populer', subtitle: 'terkenal', desc: 'Ingin disayangi, Meningkatkan exposure, Mengemas citra' },
-                { label: 'Reflective', subtitle: 'bercermin diri', desc: 'Mampu bercermin diri, Mendapatkan kenyamanan suasana hati (butuh/kemampuan utk curhat), Menumbuhkan jiwa baru' },
-                { label: 'Convincing', subtitle: 'meyakinkan', desc: 'Memiliki keyakinan besar, Mempersuasi, Menginduksi/kata-kata yg menyihir' }
+                { label: 'Idealistic', subtitle: 'idealis, berpegang teguh pada keyakinan', desc: 'Idealis, berpegang teguh pada keyakinan.' },
+                { label: 'Leader', subtitle: 'pemimpin, terpanggil untuk memimpin', desc: 'Pemimpin, terpanggil untuk memimpin.' },
+                { label: 'Popular', subtitle: 'popular, gampang dikenal orang', desc: 'Popular, gampang dikenal orang.' },
+                { label: 'Reflective', subtitle: 'melihat ke dalam, reflektif', desc: 'Melihat ke dalam, pandai melihat ke dalam diri/reflektif.' },
+                { label: 'Convincing', subtitle: 'meyakinkan orang tentang sesuatu', desc: 'Meyakinkan, mampu meyakinkan orang tentang sesuatu.' }
             ]
         },
         'Fe': {
@@ -493,11 +494,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Curhat, Bercengkrama', tipologiFisik: 'Displastis', organPenyakit: 'Paru-paru' },
             traitsList: [
-                { label: 'Empathy', subtitle: 'berempati', desc: 'Memahami orang lebih dalam, memiliki kepekaan peka, memiliki kepedulian' },
-                { label: 'Communicative', subtitle: 'komunikatif', desc: 'Komunikatif, Menyentuh hati, Pendengar yang baik' },
-                { label: 'Social minded', subtitle: 'orientasi sosial', desc: 'Berorientasi social (orang), Toleransi, Bekerjasama' },
-                { label: 'Affectionate', subtitle: 'penuh sayang', desc: 'Memberi kasih sayang, Penuh perhatian, Berlimpah cinta' },
-                { label: 'Guiding', subtitle: 'membimbing', desc: 'Membimbing orang, Menaikkan level orang (enable), Memotivasi orang' }
+                { label: 'Emphathy', subtitle: 'peduli, merasakan perasaan orang lain', desc: 'Peduli, mampu merasakan perasaan orang lain.' },
+                { label: 'Communicative', subtitle: 'pandai berkomunikasi', desc: 'Pandai berkomunikasi, mengkomunikasikan dengan baik.' },
+                { label: 'Tolerant', subtitle: 'menerima perbedaan', desc: 'Menerima perbedaan.' },
+                { label: 'Affectionate', subtitle: 'penuh kasih sayang, cinta berlimpah', desc: 'Penuh kasih sayang, cintanya berlimpah.' },
+                { label: 'Guiding', subtitle: 'pandai membimbing', desc: 'Pandai membimbing.' }
             ]
         },
         'In': {
@@ -537,11 +538,11 @@ export const STIFIN_DATA: {
             },
             gambaranDasar: { kalibrasi: 'Silaturahmi', tipologiFisik: 'Stenis', organPenyakit: 'Jantung' },
             traitsList: [
-                { label: 'Generalis', subtitle: 'orientasi menyeluruh', desc: 'Serba bisa, Deduktif: berpikir dari umum ke khusus, Holistic / komperhensive' },
-                { label: 'Flowing', subtitle: 'mengalir', desc: 'Berjiwa mengalir, Menjalin Hubungan, Mempermudah urusan' },
-                { label: 'Resourceful', subtitle: 'menjadi sumber daya', desc: 'Menjadi sumber daya pelengkap, (ingin) terlibat, Occupied (kepake) yang dibutuhkan orang' },
-                { label: 'Instinctive', subtitle: 'naluri tajam', desc: 'Naluri tajam, Responsive, Menangkap insight (hikmah)' },
-                { label: 'Altruis', subtitle: 'rela berkorban', desc: 'Rela berkorban, Pembuktian kebaikan, Helpful' }
+                { label: 'Generalis', subtitle: 'orientasi menyeluruh, serba bisa', desc: 'Orientasi menyeluruh, serba bisa, deduktif, holistik.' },
+                { label: 'Flowing', subtitle: 'berjiwa mengalir, menjalin hubungan', desc: 'Berjiwa mengalir, menjalin hubungan, mempermudah urusan.' },
+                { label: 'Resourceful', subtitle: 'punya banyak referensi, akses, serba bisa', desc: 'Punya banyak referensi, akses, serba bisa.' },
+                { label: 'Instinctive', subtitle: 'naluri tajam, menangkap insight', desc: 'Naluri tajam, responsif, menangkap insight/hikmah.' },
+                { label: 'Altruis', subtitle: 'rela berkorban, helpful', desc: 'Rela berkorban, pembuktian kebaikan dan helpful.' }
             ]
         }
     }

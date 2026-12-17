@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "User": {
+      "description": "Users of STIFIn application (Master Admin, Promotor, Client)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nama": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "stifinType": { "type": "string" },
+        "bloodType": { "type": "string" },
+        "role": { "type": "string" },
+        "passcode": { "type": "string" },
+        "token": { "type": "string" },
+        "accessLink": { "type": "string" },
+        "tanggalAwal": { "type": "string" },
+        "tanggalBerakhir": { "type": "string" },
+        "status": { "type": "string" },
+        "catatan": { "type": "string" },
+        "createdByPromotorId": { "type": "string" },
+        "createdByPromotorName": { "type": "string" },
+        "testDate": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "loginCount": { "type": "number" },
+        "lastAccessed": { "type": "string" }
+      },
+      "required": ["id", "nama", "role", "passcode", "status"]
+    },
+    "Passcode": {
+      "description": "Passcode items for app access",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "label": { "type": "string" },
+        "status": { "type": "string" },
+        "tanggalAwal": { "type": "string" },
+        "tanggalBerakhir": { "type": "string" },
+        "usedCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "code", "status"]
+    },
+    "AppLink": {
+      "description": "App access link items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slugOrToken": { "type": "string" },
+        "fullUrl": { "type": "string" },
+        "assignedUser": { "type": "string" },
+        "status": { "type": "string" },
+        "tanggalAwal": { "type": "string" },
+        "tanggalBerakhir": { "type": "string" },
+        "clicks": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "slugOrToken", "status"]
+    },
+    "GlobalConfig": {
+      "description": "Global application configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "appStatus": { "type": "string" },
+        "maintenanceMessage": { "type": "string" },
+        "adminPin": { "type": "string" },
+        "scriptUrl": { "type": "string" }
+      },
+      "required": ["id", "appStatus"]
+    }
+  },
+  "firestore": {
+    "paths": {
+      "users/{userId}": {
+        "schema": "User",
+        "description": "User records collection"
+      },
+      "passcodes/{passcodeId}": {
+        "schema": "Passcode",
+        "description": "Passcode collection"
+      },
+      "links/{linkId}": {
+        "schema": "AppLink",
+        "description": "App links collection"
+      },
+      "config/{configId}": {
+        "schema": "GlobalConfig",
+        "description": "Global config document"
+      },
+      "test/connection": {
+        "description": "Test connection document"
+      }
+    }
+  }
+}

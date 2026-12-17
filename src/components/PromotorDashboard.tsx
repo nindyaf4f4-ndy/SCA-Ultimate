@@ -65,7 +65,7 @@ export const PromotorDashboard: React.FC<Props> = ({
     // Form data for client input
     const [clientForm, setClientForm] = useState({
         nama: '',
-        bloodType: 'O' as 'O' | 'A' | 'B' | 'AB',
+        bloodType: 'O' as 'O' | 'A' | 'B' | 'AB' | 'Belum Diketahui',
         stifinType: 'Si',
         whatsapp: '',
         email: '',
@@ -254,15 +254,6 @@ export const PromotorDashboard: React.FC<Props> = ({
                     </div>
 
                     <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-                        {onOpenMasterAdmin && (
-                            <button
-                                type="button"
-                                onClick={onOpenMasterAdmin}
-                                className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors border border-slate-200"
-                            >
-                                <Shield size={14} className="text-blue-600" /> Master Admin
-                            </button>
-                        )}
                         <button
                             type="button"
                             onClick={openCreateClientModal}
@@ -603,19 +594,19 @@ export const PromotorDashboard: React.FC<Props> = ({
                                     <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[11px]">2</span>
                                     Golongan Darah *
                                 </label>
-                                <div className="grid grid-cols-4 gap-2">
-                                    {['O', 'A', 'B', 'AB'].map(type => (
+                                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                                    {(['O', 'A', 'B', 'AB', 'Belum Diketahui'] as const).map(type => (
                                         <button
                                             key={type}
                                             type="button"
                                             onClick={() => setClientForm({ ...clientForm, bloodType: type as any })}
-                                            className={`py-2.5 rounded-xl text-sm font-black transition-all ${
+                                            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-black transition-all ${
                                                 clientForm.bloodType === type
                                                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                                                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                                             }`}
                                         >
-                                            Gol. {type}
+                                            {type === 'Belum Diketahui' ? 'Belum Diketahui' : `Gol. ${type}`}
                                         </button>
                                     ))}
                                 </div>

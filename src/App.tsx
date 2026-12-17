@@ -34,7 +34,8 @@ import {
     ArrowLeft,
     Share2,
     Settings,
-    UserCheck
+    UserCheck,
+    Dna
 } from 'lucide-react';
 import { STIFIN_DATA } from './data/stifinData';
 import { AccessManagementDashboard } from './components/AccessManagementDashboard';
@@ -363,9 +364,6 @@ export default function App() {
                             <p className="text-xs text-slate-500 mt-1">
                                 Masukkan PIN untuk membuka Dashboard Akses Management
                             </p>
-                            <span className="text-[10px] text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-full inline-block mt-1">
-                                PIN Bawaan: 3308
-                            </span>
                         </div>
 
                         <form onSubmit={handleVerifyPin} className="space-y-4">
@@ -925,7 +923,33 @@ const DashboardView: React.FC<{
     const bData = STIFIN_DATA.bloodTypes[userData.bloodType] || STIFIN_DATA.bloodTypes['O'];
     const mkInfo = STIFIN_DATA.kecerdasan5W[pData.mkGroup];
     const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+    const [aiModalData, setAiModalData] = useState<{ title: string; value: string; explanation: string; loading: boolean } | null>(null);
     const dashboardRef = useRef<HTMLDivElement>(null);
+
+    const handleExplainAI = async (title: string, value: string) => {
+        setAiModalData({ title, value, explanation: '', loading: true });
+        try {
+            const res = await fetch('/api/ai-explain', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title,
+                    value,
+                    personalityCode: pData.code,
+                    personalityName: pData.name,
+                    mkGroup: pData.mkGroup
+                })
+            });
+            const data = await res.json();
+            if (data.explanation) {
+                setAiModalData(prev => prev ? { ...prev, explanation: data.explanation, loading: false } : null);
+            } else {
+                setAiModalData(prev => prev ? { ...prev, explanation: 'Gagal memuat penjelasan.', loading: false } : null);
+            }
+        } catch (err) {
+            setAiModalData(prev => prev ? { ...prev, explanation: 'Terjadi kesalahan koneksi.', loading: false } : null);
+        }
+    };
 
     const handlePrint = () => {
         setIsGeneratingPdf(true);
@@ -988,14 +1012,16 @@ const DashboardView: React.FC<{
                     </div>
 
                     <div className="flex items-center gap-2 sm:gap-3">
-                        <button
-                            type="button"
-                            onClick={onOpenAdmin}
-                            className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-blue-600 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition-colors border border-slate-200"
-                        >
-                            <Shield size={14} className="text-blue-600" />
-                            <span className="hidden sm:inline">Master Admin</span>
-                        </button>
+                        {authenticatedUser?.role !== 'client' && (
+                            <button
+                                type="button"
+                                onClick={onOpenAdmin}
+                                className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-blue-600 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition-colors border border-slate-200"
+                            >
+                                <Shield size={14} className="text-blue-600" />
+                                <span className="hidden sm:inline">Master Admin</span>
+                            </button>
+                        )}
 
                         <button
                             onClick={handlePrint}
@@ -1068,13 +1094,98 @@ const DashboardView: React.FC<{
                             <h4 className="font-bold text-slate-900 uppercase tracking-wider text-xs">Sistem Kemudi Drive ({pData.driveDetails.drive})</h4>
                         </div>
                         <div className="grid grid-cols-2 gap-3 text-xs">
-                            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="text-slate-400 font-semibold uppercase text-[10px] block">Sumber Stimuli</span> <strong className="text-slate-900 text-xs block">{pData.driveDetails.stimuli}</strong></div>
-                            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="text-slate-400 font-semibold uppercase text-[10px] block">Falsafah Hidup</span> <strong className="text-slate-900 text-xs block">{pData.driveDetails.falsafah}</strong></div>
-                            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="text-slate-400 font-semibold uppercase text-[10px] block">Motivasi</span> <strong className="text-slate-900 text-xs block">{pData.driveDetails.motivasi}</strong></div>
-                            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="text-slate-400 font-semibold uppercase text-[10px] block">Pemicu Belajar</span> <strong className="text-slate-900 text-xs block">{pData.belajarDeep.pemicu}</strong></div>
+                            <div 
+                                onClick={() => handleExplainAI('Sumber Stimuli', pData.driveDetails.stimuli)}
+                                className="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 hover:bg-blue-50/40 transition-all shadow-xs group"
+                                title="Klik untuk penjelasan AI"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="text-slate-500 font-semibold uppercase text-[10px]">Sumber Stimuli</span>
+                                    <Sparkles size={13} className="text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </div>
+                                <strong className="text-slate-900 text-xs block mt-1">{pData.driveDetails.stimuli}</strong>
+                            </div>
+                            <div 
+                                onClick={() => handleExplainAI('Falsafah Hidup', pData.driveDetails.falsafah)}
+                                className="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 hover:bg-blue-50/40 transition-all shadow-xs group"
+                                title="Klik untuk penjelasan AI"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="text-slate-500 font-semibold uppercase text-[10px]">Falsafah Hidup</span>
+                                    <Sparkles size={13} className="text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </div>
+                                <strong className="text-slate-900 text-xs block mt-1">{pData.driveDetails.falsafah}</strong>
+                            </div>
+                            <div 
+                                onClick={() => handleExplainAI('Motivasi', pData.driveDetails.motivasi)}
+                                className="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 hover:bg-blue-50/40 transition-all shadow-xs group"
+                                title="Klik untuk penjelasan AI"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="text-slate-500 font-semibold uppercase text-[10px]">Motivasi</span>
+                                    <Sparkles size={13} className="text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </div>
+                                <strong className="text-slate-900 text-xs block mt-1">{pData.driveDetails.motivasi}</strong>
+                            </div>
+                            <div 
+                                onClick={() => handleExplainAI('Pemicu Belajar', pData.belajarDeep.pemicu)}
+                                className="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 hover:bg-blue-50/40 transition-all shadow-xs group"
+                                title="Klik untuk penjelasan AI"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="text-slate-500 font-semibold uppercase text-[10px]">Pemicu Belajar</span>
+                                    <Sparkles size={13} className="text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </div>
+                                <strong className="text-slate-900 text-xs block mt-1">{pData.belajarDeep.pemicu}</strong>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                {/* Hipotesis DNA & RNA */}
+                {(() => {
+                    const dnaRnaMapping: Record<string, { category: 'DNA' | 'RNA'; title: string; line: string }> = {
+                        'Si': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Adenine = sensing introvert' },
+                        'Se': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Adenine = sensing extrovert' },
+                        'Ti': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Guanine = thinking introvert' },
+                        'Te': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Guanine = thinking extrovert' },
+                        'Ii': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Thymine = insting introvert' },
+                        'Ie': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Thymine = insting extrovert' },
+                        'Fi': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Cytosine = feeling introvert' },
+                        'Fe': { category: 'DNA', title: 'Hubungan dengan DNA', line: 'Cytosine = feeling extrovert' },
+                        'In': { category: 'RNA', title: 'Hubungan dengan RNA', line: 'Uranine = intuitng' }
+                    };
+                    const entry = dnaRnaMapping[pData.code] || dnaRnaMapping['Si'];
+
+                    return (
+                        <div className="p-6 md:p-8 rounded-3xl border border-slate-200 bg-white shadow-sm space-y-6 pdf-card">
+                            <div className="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                                <div className="p-2.5 bg-purple-50 text-purple-600 rounded-xl border border-purple-100 shadow-sm">
+                                    <Dna size={22} />
+                                </div>
+                                <div>
+                                    <h3 className="text-xl font-extrabold text-slate-900 tracking-wide">
+                                        Hipotesis DNA & RNA ({pData.code} - {pData.name})
+                                    </h3>
+                                    <p className="text-xs font-medium text-slate-500">
+                                        Bahwa antara Mesin Kecerdasan dan DNA/RNA memiliki hubungan.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                                <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                                    <span className={`w-2 h-2 rounded-full ${entry.category === 'DNA' ? 'bg-blue-600' : 'bg-emerald-600'}`}></span>
+                                    {entry.title}
+                                </h4>
+                                <div className="bg-white p-4 rounded-xl border border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-900">
+                                    <span className="text-purple-900 bg-purple-50 px-3 py-2 rounded-xl border border-purple-100 font-mono tracking-wide">{entry.line}</span>
+                                    <span className="text-[10px] font-black uppercase text-slate-500 bg-slate-100 px-3 py-1 rounded-full">{entry.category}</span>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })()}
 
                 {/* Hakikat Kecerdasan & 5W Concept */}
                 <div className="p-6 md:p-8 rounded-3xl border border-slate-200 bg-white shadow-sm space-y-6 pdf-card">
@@ -1204,7 +1315,6 @@ const DashboardView: React.FC<{
                         <DataRow label="Belahan Otak" value={pData.topo.os} />
                         <DataRow label="Lapisan Otak" value={pData.topo.lapisan} />
                         <DataRow label="Cuaca Tubuh" value={pData.topo.cuaca} />
-                        <DataRow label="Arah Angin" value={pData.topo.angin} />
                     </div>
 
                     {/* Card 2: Metode Belajar */}
@@ -1338,6 +1448,59 @@ const DashboardView: React.FC<{
                 </div>
 
             </div>
+
+            {/* AI Explanation Modal */}
+            {aiModalData && (
+                <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in no-print">
+                    <div className="bg-white p-6 md:p-8 rounded-3xl w-full max-w-lg border border-slate-200 shadow-2xl space-y-6">
+                        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="p-2.5 bg-blue-50 text-blue-600 rounded-2xl border border-blue-100 shadow-inner">
+                                    <Sparkles size={22} className={aiModalData.loading ? "animate-spin" : ""} />
+                                </div>
+                                <div>
+                                    <span className="text-[10px] font-black text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full uppercase tracking-wider">Penjelasan AI STIFIn</span>
+                                    <h3 className="text-lg font-black text-slate-900 mt-0.5">{aiModalData.title}</h3>
+                                </div>
+                            </div>
+                            <button
+                                onClick={() => setAiModalData(null)}
+                                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition-colors"
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs font-semibold text-slate-700">
+                            <span className="text-slate-400 uppercase text-[10px] tracking-wider block mb-1">Nilai / Konsep Terpilih:</span>
+                            <span className="text-sm font-black text-blue-700">{aiModalData.value}</span>
+                        </div>
+
+                        <div className="min-h-[140px] max-h-[300px] overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                            {aiModalData.loading ? (
+                                <div className="flex flex-col items-center justify-center py-10 space-y-3">
+                                    <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                                    <p className="text-xs text-slate-500 font-bold animate-pulse">AI sedang menganalisis dan menyusun penjelasan mendalam...</p>
+                                </div>
+                            ) : (
+                                aiModalData.explanation.split('\n').map((paragraph, idx) => (
+                                    paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
+                                ))
+                            )}
+                        </div>
+
+                        <div className="pt-2 border-t border-slate-200 flex justify-end">
+                            <button
+                                type="button"
+                                onClick={() => setAiModalData(null)}
+                                className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl text-xs transition-colors shadow-md shadow-blue-500/20"
+                            >
+                                Mengerti & Tutup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

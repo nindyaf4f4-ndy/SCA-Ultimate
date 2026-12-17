@@ -85,7 +85,7 @@ export const AccessManagementDashboard: React.FC<Props> = ({
         whatsapp: '',
         email: '',
         stifinType: 'Si',
-        bloodType: 'O' as 'O' | 'A' | 'B' | 'AB',
+        bloodType: 'O' as 'O' | 'A' | 'B' | 'AB' | 'Belum Diketahui',
         role: 'user' as UserRole,
         passcode: '',
         token: '',
@@ -1209,7 +1209,7 @@ export const AccessManagementDashboard: React.FC<Props> = ({
                                 </div>
                             </div>
 
-                            {/* PIN Keamanan Admin */}
+                             {/* PIN Keamanan Admin */}
                             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                                 <h3 className="font-black text-slate-900 text-sm uppercase tracking-wide flex items-center gap-2">
                                     <Lock size={18} className="text-blue-600" /> PIN Akses Dashboard Manajemen
@@ -1242,6 +1242,97 @@ export const AccessManagementDashboard: React.FC<Props> = ({
                                             className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs focus:outline-none focus:border-blue-500 font-mono"
                                         />
                                     </div>
+                                </div>
+                            </div>
+
+                            {/* Manajemen Password & Akun Login Master Admin */}
+                            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                                <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b pb-3">
+                                    <div>
+                                        <h3 className="font-black text-slate-900 text-sm uppercase tracking-wide flex items-center gap-2">
+                                            <Shield size={18} className="text-indigo-600" /> Manajemen Password &amp; Akun Login Master Admin
+                                        </h3>
+                                        <p className="text-xs text-slate-500 mt-0.5">
+                                            Tambah, edit, dan kelola password akses serta akun yang memiliki hak penuh ke Dashboard Master Admin.
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setEditingUserId(null);
+                                            setUserForm({
+                                                nama: '',
+                                                whatsapp: '',
+                                                email: '',
+                                                stifinType: 'Te',
+                                                bloodType: 'A',
+                                                role: 'master_admin',
+                                                passcode: generateRandomPassword('readable'),
+                                                token: generateRandomLinkToken('admin'),
+                                                tanggalAwal: formatDateYMD(new Date()),
+                                                tanggalBerakhir: formatDateYMD(addDays(new Date(), 365)),
+                                                status: 'aktif',
+                                                catatan: 'Master Administrator'
+                                            });
+                                            setIsUserModalOpen(true);
+                                        }}
+                                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-indigo-600/20 flex items-center gap-2 shrink-0"
+                                    >
+                                        <Plus size={16} /> + Tambah Master Admin Baru
+                                    </button>
+                                </div>
+
+                                <div className="divide-y divide-slate-100">
+                                    {users.filter(u => u.role === 'master_admin').map(admin => {
+                                        const isPasswordRevealed = !!revealedPasswords[admin.id];
+                                        return (
+                                            <div key={admin.id} className="py-3.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                                                <div>
+                                                    <div className="font-black text-slate-900 text-sm flex items-center gap-2">
+                                                        {admin.nama}
+                                                        <span className="bg-indigo-100 text-indigo-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                                                            Master Admin
+                                                        </span>
+                                                    </div>
+                                                    <div className="text-xs text-slate-500 font-mono mt-0.5">
+                                                        Email: {admin.email || '-'} • WhatsApp: {admin.whatsapp || '-'}
+                                                    </div>
+                                                </div>
+
+                                                <div className="flex items-center gap-3">
+                                                    <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 font-mono text-xs">
+                                                        <span className="font-bold text-slate-800">
+                                                            {isPasswordRevealed ? admin.passcode : '••••••••'}
+                                                        </span>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setRevealedPasswords(prev => ({ ...prev, [admin.id]: !prev[admin.id] }))}
+                                                            className="p-1 hover:bg-slate-200 rounded text-slate-500"
+                                                            title={isPasswordRevealed ? 'Sembunyikan' : 'Lihat'}
+                                                        >
+                                                            {isPasswordRevealed ? <EyeOff size={13} /> : <Eye size={13} />}
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => copyToClipboard(admin.passcode, 'Password Master Admin')}
+                                                            className="p-1 hover:bg-slate-200 rounded text-slate-500"
+                                                            title="Salin Password"
+                                                        >
+                                                            <Copy size={13} />
+                                                        </button>
+                                                    </div>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openEditUserModal(admin)}
+                                                        className="px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors"
+                                                    >
+                                                        <Edit size={13} /> Edit Password
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </div>
 
@@ -1453,6 +1544,7 @@ export const AccessManagementDashboard: React.FC<Props> = ({
                                         <option value="A">Golongan Darah A</option>
                                         <option value="B">Golongan Darah B</option>
                                         <option value="AB">Golongan Darah AB</option>
+                                        <option value="Belum Diketahui">Belum Diketahui</option>
                                     </select>
                                 </div>
                             </div>

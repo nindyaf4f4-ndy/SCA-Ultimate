@@ -13,7 +13,7 @@ export interface AccessUser {
     whatsapp: string;
     email: string;
     stifinType: string; // e.g. 'Si', 'Se', 'Ti', 'Te', 'Ii', 'Ie', 'Fi', 'Fe', 'In'
-    bloodType?: 'O' | 'A' | 'B' | 'AB';
+    bloodType?: 'O' | 'A' | 'B' | 'AB' | 'Belum Diketahui';
     role: UserRole;
     passcode: string;
     token: string;
